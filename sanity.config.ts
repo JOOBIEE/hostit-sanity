@@ -1,18 +1,17 @@
-import {defineConfig} from 'sanity'
-import {structureTool} from 'sanity/structure'
-import {visionTool} from '@sanity/vision'
-import {schemaTypes} from './schemaTypes'
+import { defineConfig } from 'sanity'
+import { structureTool } from 'sanity/structure'
+import galleryPhoto from './schemaTypes/galleryPhoto'
+import testimonial from './schemaTypes/testimonial'
+import service from './schemaTypes/service'
+import siteSettings from './schemaTypes/siteSettings'
 
 export default defineConfig({
   name: 'default',
   title: 'HostIt Services',
-
   projectId: '8ws5aial',
   dataset: 'production',
-
-  plugins: [structureTool(), visionTool()],
-
+  plugins: [structureTool()],
   schema: {
-    types: schemaTypes,
+    types: [galleryPhoto, testimonial, service, siteSettings],
   },
 })
